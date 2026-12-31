@@ -62,7 +62,7 @@
       if (e) e.preventDefault();
       if (Date.now() - lastAction.current < 250) return;
       lastAction.current = Date.now();
-      if (passInput === (data.adminPassword || NV.DEFAULT_PASSWORD)) {
+      if (NV.passHash(passInput) === (data.adminPassword || NV.DEFAULT_PASSWORD_HASH)) {
         sessionStorage.setItem('novarise_admin_unlocked', '1');
         setUnlocked(true);
         setPassError('');
@@ -202,7 +202,7 @@
       if (e) e.preventDefault();
       if (Date.now() - lastAction.current < 250) return;
       lastAction.current = Date.now();
-      if (curPass !== (data.adminPassword || NV.DEFAULT_PASSWORD)) {
+      if (NV.passHash(curPass) !== (data.adminPassword || NV.DEFAULT_PASSWORD_HASH)) {
         notify(t.passMismatch);
         return;
       }
@@ -212,7 +212,7 @@
       }
       update({
         ...data,
-        adminPassword: newPass
+        adminPassword: NV.passHash(newPass)
       });
       setCurPass('');
       setNewPass('');
@@ -1066,10 +1066,8 @@
       }, /*#__PURE__*/React.createElement("div", {
         className: "admin-login"
       }, /*#__PURE__*/React.createElement("div", {
-        className: "admin-login-brand"
-      }, /*#__PURE__*/React.createElement(BrandMark, {
-        size: 46
-      }), /*#__PURE__*/React.createElement("span", {
+        className: "admin-login-brand gap-2.5"
+      }, /*#__PURE__*/React.createElement(BrandMark, null), /*#__PURE__*/React.createElement("span", {
         className: "brand-text"
       }, "NOVARISE-DZ", /*#__PURE__*/React.createElement("span", {
         className: "brand-dot"
@@ -1099,9 +1097,7 @@
         type: "button",
         className: "btn btn--primary btn--full",
         onClick: unlock
-      }, t.unlock)), /*#__PURE__*/React.createElement("p", {
-        className: "admin-demo-hint"
-      }, "Demo password: ", /*#__PURE__*/React.createElement("code", null, data.adminPassword || NV.DEFAULT_PASSWORD)), /*#__PURE__*/React.createElement("a", {
+      }, t.unlock)), /*#__PURE__*/React.createElement("a", {
         href: NV.BASE + 'index.html',
         className: "admin-back"
       }, /*#__PURE__*/React.createElement(Icon, {
@@ -1128,10 +1124,8 @@
       className: "admin-header-left"
     }, /*#__PURE__*/React.createElement("a", {
       href: NV.BASE + 'index.html',
-      className: "brand"
-    }, /*#__PURE__*/React.createElement(BrandMark, {
-      size: 34
-    }), /*#__PURE__*/React.createElement("span", {
+      className: "brand gap-2.5"
+    }, /*#__PURE__*/React.createElement(BrandMark, null), /*#__PURE__*/React.createElement("span", {
       className: "brand-text"
     }, "NOVARISE-DZ", /*#__PURE__*/React.createElement("span", {
       className: "brand-dot"

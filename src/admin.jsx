@@ -46,7 +46,7 @@
       if (e) e.preventDefault();
       if (Date.now() - lastAction.current < 250) return;
       lastAction.current = Date.now();
-      if (passInput === (data.adminPassword || NV.DEFAULT_PASSWORD)) {
+      if (NV.passHash(passInput) === (data.adminPassword || NV.DEFAULT_PASSWORD_HASH)) {
         sessionStorage.setItem('novarise_admin_unlocked', '1');
         setUnlocked(true);
         setPassError('');
@@ -134,9 +134,9 @@
       if (e) e.preventDefault();
       if (Date.now() - lastAction.current < 250) return;
       lastAction.current = Date.now();
-      if (curPass !== (data.adminPassword || NV.DEFAULT_PASSWORD)) { notify(t.passMismatch); return; }
+      if (NV.passHash(curPass) !== (data.adminPassword || NV.DEFAULT_PASSWORD_HASH)) { notify(t.passMismatch); return; }
       if (newPass.length < 6) { notify(t.wrongPass); return; }
-      update({ ...data, adminPassword: newPass });
+      update({ ...data, adminPassword: NV.passHash(newPass) });
       setCurPass(''); setNewPass('');
       notify(t.passUpdated);
     };
@@ -486,7 +486,7 @@
       return (
         <div className="admin-shell">
           <div className="admin-login">
-            <div className="admin-login-brand"><BrandMark size={46} /><span className="brand-text">NOVARISE-DZ<span className="brand-dot">.</span></span></div>
+            <div className="admin-login-brand gap-2.5"><BrandMark /><span className="brand-text">NOVARISE-DZ<span className="brand-dot">.</span></span></div>
             <div className="admin-login-top"><LangSwitch lang={lang} onChange={setLang} compact /></div>
             <div className="admin-login-icon"><Icon name="LockKeyhole" size={26} /></div>
             <h1>{t.loginTitle}</h1>
@@ -497,7 +497,6 @@
               {passError && <span className="field-error">{passError}</span>}
               <button type="button" className="btn btn--primary btn--full" onClick={unlock}>{t.unlock}</button>
             </form>
-            <p className="admin-demo-hint">Demo password: <code>{data.adminPassword || NV.DEFAULT_PASSWORD}</code></p>
             <a href={NV.BASE + 'index.html'} className="admin-back"><Icon name="ArrowLeft" size={15} className="flip-rtl" /> {t.backSite}</a>
           </div>
         </div>
@@ -523,7 +522,7 @@
       <div className="admin-shell">
         <header className="admin-header">
           <div className="admin-header-left">
-            <a href={NV.BASE + 'index.html'} className="brand"><BrandMark size={34} /><span className="brand-text">NOVARISE-DZ<span className="brand-dot">.</span></span></a>
+            <a href={NV.BASE + 'index.html'} className="brand gap-2.5"><BrandMark /><span className="brand-text">NOVARISE-DZ<span className="brand-dot">.</span></span></a>
             <span className="admin-badge"><Icon name="ShieldCheck" size={13} /> {t.title}</span>
           </div>
           <div className="admin-header-right">

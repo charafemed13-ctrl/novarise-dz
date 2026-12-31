@@ -6,7 +6,19 @@
   'use strict';
 
   const STORAGE_KEY = 'novarise_cms_v2';
-  const DEFAULT_PASSWORD = 'NOVARISE-DZ2026!';
+  // Stored as a salted digest only — the admin password is never exposed in the page or source.
+  function passHash(str) {
+    const s = 'NOVARISE-DZ|' + (str || '');
+    let h1 = 0x811c9dc5, h2 = 0x01000193;
+    for (let i = 0; i < s.length; i++) {
+      const c = s.charCodeAt(i);
+      h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+      h2 = Math.imul(h2 + c + i, 0x85ebca6b) >>> 0;
+    }
+    return 'h:' + h1.toString(36) + '-' + h2.toString(36);
+  }
+  const DEFAULT_PASSWORD_HASH = 'h:gmetd0-4enxve';
+  const DEFAULT_PASSWORD = DEFAULT_PASSWORD_HASH;
   const BASE = window.NOVARISE_BASE || '';
 
   const asset = path => BASE + 'assets/' + path;
@@ -748,10 +760,14 @@
   function normalizeData(data) {
     const base = seed();
     const d = data || {};
+    const rawPass = d.adminPassword;
+    const adminPassword = (typeof rawPass === 'string' && rawPass.indexOf('h:') === 0)
+      ? rawPass
+      : (typeof rawPass === 'string' && rawPass.length > 0 ? passHash(rawPass) : DEFAULT_PASSWORD_HASH);
     const next = {
       ...base,
       ...d,
-      adminPassword: (!d.adminPassword || d.adminPassword === 'Novarise2026!') ? DEFAULT_PASSWORD : d.adminPassword,
+      adminPassword,
       settings: { ...base.settings, ...(d.settings || {}), contact: normalizeContact((d.settings && d.settings.contact) || d.contact), audio: normalizeAudio((d.settings && d.settings.audio) || d.audio), pricingNote: normalizePricingNote((d.settings && d.settings.pricingNote) || d.pricingNote) },
       services: (Array.isArray(d.services) ? d.services : base.services).map(normalizeService),
       projects: (Array.isArray(d.projects) ? d.projects : base.projects).map(normalizeProject),
@@ -765,7 +781,13 @@
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return normalizeData(seed());
-      return normalizeData(JSON.parse(raw));
+      const parsed = JSON.parse(raw);
+      const normalized = normalizeData(parsed);
+      // Persist one-time migrations (e.g. legacy plaintext password) without firing a sync event.
+      if (JSON.stringify(parsed) !== JSON.stringify(normalized)) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+      }
+      return normalized;
     } catch (e) {
       return normalizeData(seed());
     }
@@ -782,6 +804,6 @@
 
   window.NV = {
     I18N, ADMIN_I18N, seed, load, save, tr, clone, emptyTr, normalizeData, normalizeService,
-    asset, BASE, DEFAULT_PASSWORD, STORAGE_KEY, defaultAudio, defaultContact, defaultPricingNote
+    asset, BASE, DEFAULT_PASSWORD, DEFAULT_PASSWORD_HASH, passHash, STORAGE_KEY, defaultAudio, defaultContact, defaultPricingNote
   };
 })();

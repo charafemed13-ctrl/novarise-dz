@@ -291,11 +291,9 @@
       className: "container flex items-center justify-between gap-4 h-full"
     }, /*#__PURE__*/React.createElement("a", {
       href: "#home",
-      className: "brand shrink-0",
+      className: "brand gap-2.5 shrink-0",
       "aria-label": "NOVARISE-DZ home"
-    }, /*#__PURE__*/React.createElement(BrandMark, {
-      size: 38
-    }), /*#__PURE__*/React.createElement("span", {
+    }, /*#__PURE__*/React.createElement(BrandMark, null), /*#__PURE__*/React.createElement("span", {
       className: "brand-text"
     }, "NOVARISE-DZ", /*#__PURE__*/React.createElement("span", {
       className: "brand-dot"
@@ -1108,10 +1106,8 @@
       className: "footer-brand"
     }, /*#__PURE__*/React.createElement("a", {
       href: "#home",
-      className: "brand"
-    }, /*#__PURE__*/React.createElement(BrandMark, {
-      size: 36
-    }), /*#__PURE__*/React.createElement("span", {
+      className: "brand gap-2.5"
+    }, /*#__PURE__*/React.createElement(BrandMark, null), /*#__PURE__*/React.createElement("span", {
       className: "brand-text"
     }, "NOVARISE-DZ", /*#__PURE__*/React.createElement("span", {
       className: "brand-dot"

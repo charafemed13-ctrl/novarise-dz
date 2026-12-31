@@ -11,7 +11,7 @@ python -m http.server 8080
 Then open:
 
 - Site: <http://localhost:8080/>
-- Admin: <http://localhost:8080/admin/> (demo password: `Novarise2026!`)
+- Admin: <http://localhost:8080/admin/> (password is set privately in `src/content.js` as a salted digest and can be changed in **Settings → Change Admin Password**)
 
 > Serve over HTTP rather than double-clicking `index.html` so that `/admin/` links and `localStorage` share one origin.
 

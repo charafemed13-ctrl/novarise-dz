@@ -168,8 +168,7 @@ html[dir="rtl"] .btn:hover .flip-rtl { transform: scaleX(-1) translateX(4px); }
   transition: background .3s, box-shadow .3s, border-color .3s;
 }
 .nv-header.is-scrolled { background: rgba(8, 9, 17, .90); border-bottom-color: rgba(123, 92, 255, .32); box-shadow: 0 14px 44px rgba(0,0,0,.42); }
-.brand { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
-.brand-mark { filter: drop-shadow(0 0 10px rgba(123, 92, 255, .55)); }
+.brand { display: inline-flex; align-items: center; gap: .625rem; flex-shrink: 0; }
 .brand-text { font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: .12em; }
 html.is-arabic .brand-text { letter-spacing: .02em; }
 .brand-dot { color: var(--cyan); }
@@ -458,7 +457,7 @@ html[dir="rtl"] .footer-col > a:hover { transform: translateX(-3px); }
 .lead-email { color: var(--cyan); font-weight: 400; }
 
 .admin-login { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px; position: relative; background: radial-gradient(circle at 50% 30%, rgba(123,92,255,.16), transparent 55%), #070911; }
-.admin-login-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
+.admin-login-brand { display: flex; align-items: center; gap: .625rem; margin-bottom: 28px; }
 .admin-login-top { position: absolute; top: 22px; inset-inline-end: 22px; }
 .admin-login-icon { width: 58px; height: 58px; display: grid; place-items: center; border-radius: 16px; color: #C4B5FD; background: rgba(123,92,255,.16); border: 1px solid rgba(123,92,255,.4); box-shadow: 0 0 32px rgba(123,92,255,.24); margin-bottom: 18px; }
 .admin-login h1 { margin: 0 0 8px; font-family: var(--font-display); font-size: 1.8rem; }

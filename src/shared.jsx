@@ -30,19 +30,15 @@
     );
   }
 
-  function BrandMark({ size = 38 }) {
+  function BrandMark({ className = '' }) {
     return (
-      <svg width={size} height={size} viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="nv-orbit" x1="3" y1="3" x2="37" y2="37" gradientUnits="userSpaceOnUse">
-            <stop stopColor="#7B5CFF" /><stop offset="1" stopColor="#38BDF8" />
-          </linearGradient>
-        </defs>
-        <circle cx="20" cy="20" r="15" stroke="url(#nv-orbit)" strokeWidth="1.4" opacity=".85" />
-        <ellipse cx="20" cy="20" rx="17" ry="7" transform="rotate(-28 20 20)" stroke="url(#nv-orbit)" strokeWidth="1.2" opacity=".65" />
-        <path d="M20 9.5 23.1 17.2 30.8 20 23.1 22.8 20 30.5 16.9 22.8 9.2 20 16.9 17.2Z" fill="url(#nv-orbit)" />
-        <circle cx="32.5" cy="12" r="2.1" fill="#F59E0B" />
-      </svg>
+      <img
+        src={NV.asset('img/NOVARISE-DZ.png')}
+        alt="NOVARISE-DZ"
+        className={`h-9 w-9 sm:h-10 sm:w-10 object-contain shrink-0 ${className}`}
+        decoding="async"
+        draggable="false"
+      />
     );
   }
 

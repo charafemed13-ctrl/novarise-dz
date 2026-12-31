@@ -189,8 +189,8 @@
         {/* ============ STICKY HEADER ============ */}
         <header className={`nv-header ${scrolled ? 'is-scrolled' : ''}`}>
           <div className="container flex items-center justify-between gap-4 h-full">
-            <a href="#home" className="brand shrink-0" aria-label="NOVARISE-DZ home">
-              <BrandMark size={38} />
+            <a href="#home" className="brand gap-2.5 shrink-0" aria-label="NOVARISE-DZ home">
+              <BrandMark />
               <span className="brand-text">NOVARISE-DZ<span className="brand-dot">.</span></span>
             </a>
 
@@ -660,7 +660,7 @@
         <footer className="site-footer">
           <div className="container footer-top">
             <div className="footer-brand">
-              <a href="#home" className="brand"><BrandMark size={36} /><span className="brand-text">NOVARISE-DZ<span className="brand-dot">.</span></span></a>
+              <a href="#home" className="brand gap-2.5"><BrandMark /><span className="brand-text">NOVARISE-DZ<span className="brand-dot">.</span></span></a>
               <p>{t.footer.tagline}</p>
               <div className="footer-tech">
                 <span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind</span><span>Framer Motion</span>
