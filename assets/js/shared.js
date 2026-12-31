@@ -61,7 +61,7 @@
     return /*#__PURE__*/React.createElement("img", {
       src: NV.asset('img/NOVARISE-DZ.png'),
       alt: "NOVARISE-DZ",
-      className: `h-9 w-9 sm:h-10 sm:w-10 object-contain shrink-0 ${className}`,
+      className: `h-8 w-8 sm:h-9 sm:w-9 object-contain shrink-0 ${className}`,
       decoding: "async",
       draggable: "false"
     });

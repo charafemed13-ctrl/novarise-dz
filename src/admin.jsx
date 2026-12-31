@@ -486,7 +486,7 @@
       return (
         <div className="admin-shell">
           <div className="admin-login">
-            <div className="admin-login-brand gap-2.5"><BrandMark /><span className="brand-text">NOVARISE-DZ<span className="brand-dot">.</span></span></div>
+            <div className="admin-login-brand gap-2.5"><BrandMark /><span className="brand-text">NOVARISE DZ</span></div>
             <div className="admin-login-top"><LangSwitch lang={lang} onChange={setLang} compact /></div>
             <div className="admin-login-icon"><Icon name="LockKeyhole" size={26} /></div>
             <h1>{t.loginTitle}</h1>
@@ -522,7 +522,7 @@
       <div className="admin-shell">
         <header className="admin-header">
           <div className="admin-header-left">
-            <a href={NV.BASE + 'index.html'} className="brand gap-2.5"><BrandMark /><span className="brand-text">NOVARISE-DZ<span className="brand-dot">.</span></span></a>
+            <a href={NV.BASE + 'index.html'} className="brand gap-2.5"><BrandMark /><span className="brand-text">NOVARISE DZ</span></a>
             <span className="admin-badge"><Icon name="ShieldCheck" size={13} /> {t.title}</span>
           </div>
           <div className="admin-header-right">

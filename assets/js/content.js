@@ -28,11 +28,11 @@
       code: 'en', label: 'EN', name: 'English',
       nav: { home: 'Home', services: 'Services', work: 'Portfolio', reviews: 'Reviews', contact: 'Contact', cta: "Let's Talk", admin: 'Admin', status: 'Available for New Projects', play: 'Play music', pause: 'Pause music', mute: 'Mute', unmute: 'Unmute', volume: 'Volume' },
       hero: {
-        badge: 'NEXT-GEN WEB DEVELOPMENT & DESIGN',
-        before: "We Don't Just Build Websites. We Help Your Vision",
+        badge: 'BRANDING · DESIGN · MOTION · WEB · B2B',
+        before: 'Design, Motion, and Web — Built to Make Your Brand ',
         accent: 'Rise.',
         after: '',
-        sub: 'High-performance web development, modern UI/UX design, and scalable custom software engineered to turn visitors into clients.',
+        sub: 'Brand identity, design, motion, web & e-commerce — built to turn attention into clients.',
         primary: 'Launch Your Project',
         secondary: 'Explore Our Work',
         trustRating: '5.0 Rating',
@@ -56,7 +56,9 @@
         b2bEyebrow: 'B2B / SYSTEMS',
         b2bTitle: 'Operational Intelligence for',
         b2bAccent: 'Growing Teams.',
-        b2bDesc: 'A dedicated business-systems track, separate from our creative studio services.'
+        b2bDesc: 'A dedicated business-systems track, separate from our creative studio services.',
+        b2bDemo: 'Request Demo',
+        b2bPreview: 'Live KPI snapshot'
       },
       work: {
         eyebrow: 'SELECTED PORTFOLIO',
@@ -133,11 +135,11 @@
       code: 'fr', label: 'FR', name: 'Français',
       nav: { home: 'Accueil', services: 'Services', work: 'Portfolio', reviews: 'Avis', contact: 'Contact', cta: 'Parlons-en', admin: 'Admin', status: 'Disponible pour nouveaux projets', play: 'Lire la musique', pause: 'Mettre en pause', mute: 'Couper le son', unmute: 'Réactiver le son', volume: 'Volume' },
       hero: {
-        badge: 'DÉVELOPPEMENT WEB & DESIGN NEXT-GEN',
-        before: 'Nous ne créons pas seulement des sites. Nous faisons',
-        accent: 'décoller',
-        after: 'votre vision.',
-        sub: 'Développement web haute performance, design UI/UX moderne et logiciels sur mesure conçus pour transformer vos visiteurs en clients.',
+        badge: 'IDENTITÉ · DESIGN · MOTION · WEB · B2B',
+        before: 'Design, Motion et Web — Pensés pour Faire Rayonner ',
+        accent: 'Votre Marque.',
+        after: '',
+        sub: 'Identité visuelle, design, motion, web & e-commerce — conçus pour convertir.',
         primary: 'Lancer Votre Projet',
         secondary: 'Découvrir Nos Travaux',
         trustRating: 'Note 5,0',
@@ -161,7 +163,9 @@
         b2bEyebrow: 'B2B / SYSTÈMES',
         b2bTitle: 'Intelligence opérationnelle pour',
         b2bAccent: 'les équipes en croissance.',
-        b2bDesc: 'Un pôle systèmes métier dédié, séparé de nos services créatifs.'
+        b2bDesc: 'Un pôle systèmes métier dédié, séparé de nos services créatifs.',
+        b2bDemo: 'Demander une démo',
+        b2bPreview: 'Aperçu des KPI en direct'
       },
       work: {
         eyebrow: 'PORTFOLIO SÉLECTIONNÉ',
@@ -238,11 +242,11 @@
       code: 'ar', label: 'AR', name: 'العربية',
       nav: { home: 'الرئيسية', services: 'الخدمات', work: 'معرض الأعمال', reviews: 'آراء العملاء', contact: 'تواصل معنا', cta: 'لنتحدث', admin: 'الإدارة', status: 'متاحون لمشاريع جديدة', play: 'تشغيل الموسيقى', pause: 'إيقاف الموسيقى', mute: 'كتم الصوت', unmute: 'إلغاء الكتم', volume: 'مستوى الصوت' },
       hero: {
-        badge: 'تطوير الويب والتصميم من الجيل القادم',
-        before: 'لا نبني مجرد مواقع.. بل',
-        accent: 'نرتقي',
-        after: 'برؤيتك نحو القمة.',
-        sub: 'تطوير ويب عالي الأداء، وتصميم واجهات وتجربة مستخدم حديثة، وبرمجيات مخصصة قابلة للتوسع تحوّل الزوار إلى عملاء فعليين.',
+        badge: 'هوية بصرية · تصميم · موشن · ويب · B2B',
+        before: 'تصميم وموشن وويب — نصنع حضوراً ',
+        accent: 'يرفع علامتك.',
+        after: '',
+        sub: 'هوية بصرية، تصميم، موشن، مواقع ومتاجر — مصممة لتحويل الزوار إلى عملاء.',
         primary: 'ابدأ مشروعك الآن',
         secondary: 'تصفح أعمالنا',
         trustRating: 'تقييم 5.0',
@@ -266,7 +270,9 @@
         b2bEyebrow: 'أعمال B2B / أنظمة',
         b2bTitle: 'ذكاء تشغيلي لـ',
         b2bAccent: 'الفرق المتنامية.',
-        b2bDesc: 'مسار مخصص للأنظمة التجارية، منفصل عن خدماتنا الإبداعية.'
+        b2bDesc: 'مسار مخصص للأنظمة التجارية، منفصل عن خدماتنا الإبداعية.',
+        b2bDemo: 'طلب عرض توضيحي',
+        b2bPreview: 'لمحة عن المؤشرات المباشرة'
       },
       work: {
         eyebrow: 'معرض أعمال مختار',

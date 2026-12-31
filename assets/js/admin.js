@@ -1069,9 +1069,7 @@
         className: "admin-login-brand gap-2.5"
       }, /*#__PURE__*/React.createElement(BrandMark, null), /*#__PURE__*/React.createElement("span", {
         className: "brand-text"
-      }, "NOVARISE-DZ", /*#__PURE__*/React.createElement("span", {
-        className: "brand-dot"
-      }, "."))), /*#__PURE__*/React.createElement("div", {
+      }, "NOVARISE DZ")), /*#__PURE__*/React.createElement("div", {
         className: "admin-login-top"
       }, /*#__PURE__*/React.createElement(LangSwitch, {
         lang: lang,
@@ -1127,9 +1125,7 @@
       className: "brand gap-2.5"
     }, /*#__PURE__*/React.createElement(BrandMark, null), /*#__PURE__*/React.createElement("span", {
       className: "brand-text"
-    }, "NOVARISE-DZ", /*#__PURE__*/React.createElement("span", {
-      className: "brand-dot"
-    }, "."))), /*#__PURE__*/React.createElement("span", {
+    }, "NOVARISE DZ")), /*#__PURE__*/React.createElement("span", {
       className: "admin-badge"
     }, /*#__PURE__*/React.createElement(Icon, {
       name: "ShieldCheck",

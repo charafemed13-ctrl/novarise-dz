@@ -292,12 +292,10 @@
     }, /*#__PURE__*/React.createElement("a", {
       href: "#home",
       className: "brand gap-2.5 shrink-0",
-      "aria-label": "NOVARISE-DZ home"
+      "aria-label": "NOVARISE DZ home"
     }, /*#__PURE__*/React.createElement(BrandMark, null), /*#__PURE__*/React.createElement("span", {
       className: "brand-text"
-    }, "NOVARISE-DZ", /*#__PURE__*/React.createElement("span", {
-      className: "brand-dot"
-    }, "."))), /*#__PURE__*/React.createElement("nav", {
+    }, "NOVARISE DZ")), /*#__PURE__*/React.createElement("nav", {
       className: "desktop-nav",
       "aria-label": "Primary"
     }, nav.map(([href, label]) => /*#__PURE__*/React.createElement("a", {
@@ -413,13 +411,7 @@
       "aria-label": "5 out of 5"
     }, "\u2605\u2605\u2605\u2605\u2605"), /*#__PURE__*/React.createElement("strong", null, t.hero.trustRating), /*#__PURE__*/React.createElement("span", {
       className: "trust-sep"
-    }, "|"), /*#__PURE__*/React.createElement("span", null, t.hero.trustStartups), /*#__PURE__*/React.createElement("span", {
-      className: "trust-sep"
-    }, "|"), /*#__PURE__*/React.createElement("span", {
-      className: "status-inline"
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "status-dot"
-    }), t.hero.trustAvailable)))), /*#__PURE__*/React.createElement(motion.a, {
+    }, "|"), /*#__PURE__*/React.createElement("span", null, t.hero.trustStartups)))), /*#__PURE__*/React.createElement(motion.a, {
       href: "#services",
       className: "hero-scroll",
       "aria-label": t.hero.scroll,
@@ -483,7 +475,7 @@
       className: "metric-label"
     }, m.label)))))), /*#__PURE__*/React.createElement("section", {
       id: "services",
-      className: "section"
+      className: "section pb-24 sm:pb-28"
     }, /*#__PURE__*/React.createElement("div", {
       className: "container"
     }, /*#__PURE__*/React.createElement(Reveal, {
@@ -500,13 +492,13 @@
     })), /*#__PURE__*/React.createElement("p", {
       className: "section-desc"
     }, t.services.desc)), /*#__PURE__*/React.createElement("div", {
-      className: "services-grid services-grid--six"
+      className: "services-grid services-grid--six gap-4"
     }, services.map((s, i) => /*#__PURE__*/React.createElement(Reveal, {
       key: s.id,
       delay: i * 0.07,
       className: "h-full"
     }, /*#__PURE__*/React.createElement("article", {
-      className: "service-card h-full"
+      className: "service-card h-full bg-[#0B0E1A]/85 backdrop-blur-md"
     }, /*#__PURE__*/React.createElement("span", {
       className: "service-num"
     }, "0", i + 1), /*#__PURE__*/React.createElement("div", {
@@ -514,7 +506,9 @@
     }, /*#__PURE__*/React.createElement(Icon, {
       name: s.icon || 'Code2',
       size: 26
-    })), /*#__PURE__*/React.createElement("h3", null, L(s.title)), /*#__PURE__*/React.createElement("p", null, L(s.description)), (s.tags || []).length > 0 && /*#__PURE__*/React.createElement("div", {
+    })), /*#__PURE__*/React.createElement("h3", null, L(s.title)), /*#__PURE__*/React.createElement("p", {
+      className: "line-clamp-2"
+    }, L(s.description)), (s.tags || []).length > 0 && /*#__PURE__*/React.createElement("div", {
       className: "tag-row"
     }, s.tags.map((tag, j) => /*#__PURE__*/React.createElement("span", {
       key: j
@@ -567,7 +561,59 @@
       name: "ArrowRight",
       size: 16,
       className: "flip-rtl"
-    }))))))), /*#__PURE__*/React.createElement(Reveal, {
+    }))))), /*#__PURE__*/React.createElement("div", {
+      className: "b2b-aside"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "b2b-preview",
+      "aria-hidden": "true"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "b2b-preview-head"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "b2b-preview-title"
+    }, t.services.b2bPreview), /*#__PURE__*/React.createElement("span", {
+      className: "b2b-preview-live"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "status-dot"
+    }), "LIVE")), /*#__PURE__*/React.createElement("div", {
+      className: "b2b-kpis"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "b2b-kpi-row"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "b2b-kpi-bar b2b-kpi-bar--purple",
+      style: {
+        width: '82%'
+      }
+    }), /*#__PURE__*/React.createElement("strong", null, "+38%")), /*#__PURE__*/React.createElement("div", {
+      className: "b2b-kpi-row"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "b2b-kpi-bar b2b-kpi-bar--cyan",
+      style: {
+        width: '94%'
+      }
+    }), /*#__PURE__*/React.createElement("strong", null, "99.4%")), /*#__PURE__*/React.createElement("div", {
+      className: "b2b-kpi-row"
+    }, /*#__PURE__*/React.createElement("span", {
+      className: "b2b-kpi-bar b2b-kpi-bar--amber",
+      style: {
+        width: '68%'
+      }
+    }), /*#__PURE__*/React.createElement("strong", null, "4.2x")))), /*#__PURE__*/React.createElement("div", {
+      className: "b2b-actions"
+    }, /*#__PURE__*/React.createElement("a", {
+      href: "#contact",
+      className: "btn btn--glow btn--sm"
+    }, t.services.b2bDemo, " ", /*#__PURE__*/React.createElement(Icon, {
+      name: "ArrowUpRight",
+      size: 15,
+      className: "flip-rtl"
+    })), /*#__PURE__*/React.createElement("a", {
+      href: "#contact",
+      className: "learn-link"
+    }, t.services.learn, " ", /*#__PURE__*/React.createElement(Icon, {
+      name: "ArrowRight",
+      size: 16,
+      className: "flip-rtl"
+    })))))), /*#__PURE__*/React.createElement(Reveal, {
       className: "pricing-note"
     }, /*#__PURE__*/React.createElement("span", {
       className: "pricing-note-icon"
@@ -576,7 +622,7 @@
       size: 18
     })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, t.pricing.label), /*#__PURE__*/React.createElement("p", null, L(pricingNote)))))), /*#__PURE__*/React.createElement("section", {
       id: "work",
-      className: "section"
+      className: "section pb-24 sm:pb-28"
     }, /*#__PURE__*/React.createElement("div", {
       className: "container"
     }, /*#__PURE__*/React.createElement(Reveal, {
@@ -723,7 +769,7 @@
       })))));
     }))))), /*#__PURE__*/React.createElement("section", {
       id: "reviews",
-      className: "section"
+      className: "section pb-24 sm:pb-28"
     }, /*#__PURE__*/React.createElement("div", {
       className: "container"
     }, /*#__PURE__*/React.createElement(Reveal, {
@@ -919,7 +965,7 @@
       size: 16
     })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("p", null, t.reviews.success)))))))), /*#__PURE__*/React.createElement("section", {
       id: "contact",
-      className: "section section--contact"
+      className: "section section--contact pb-24 sm:pb-28"
     }, /*#__PURE__*/React.createElement("div", {
       className: "container"
     }, /*#__PURE__*/React.createElement(Reveal, {
@@ -1109,9 +1155,7 @@
       className: "brand gap-2.5"
     }, /*#__PURE__*/React.createElement(BrandMark, null), /*#__PURE__*/React.createElement("span", {
       className: "brand-text"
-    }, "NOVARISE-DZ", /*#__PURE__*/React.createElement("span", {
-      className: "brand-dot"
-    }, "."))), /*#__PURE__*/React.createElement("p", null, t.footer.tagline), /*#__PURE__*/React.createElement("div", {
+    }, "NOVARISE DZ")), /*#__PURE__*/React.createElement("p", null, t.footer.tagline), /*#__PURE__*/React.createElement("div", {
       className: "footer-tech"
     }, /*#__PURE__*/React.createElement("span", null, "Next.js"), /*#__PURE__*/React.createElement("span", null, "React"), /*#__PURE__*/React.createElement("span", null, "TypeScript"), /*#__PURE__*/React.createElement("span", null, "Tailwind"), /*#__PURE__*/React.createElement("span", null, "Framer Motion"))), /*#__PURE__*/React.createElement("div", {
       className: "footer-col"
@@ -1174,11 +1218,7 @@
       size: 12
     })))), /*#__PURE__*/React.createElement("div", {
       className: "container footer-bottom"
-    }, /*#__PURE__*/React.createElement("p", null, t.footer.made, " ", t.footer.copyright), /*#__PURE__*/React.createElement("p", {
-      className: "footer-status"
-    }, /*#__PURE__*/React.createElement("span", {
-      className: "status-dot"
-    }), t.footer.status), /*#__PURE__*/React.createElement("a", {
+    }, /*#__PURE__*/React.createElement("p", null, t.footer.made, " ", t.footer.copyright), /*#__PURE__*/React.createElement("a", {
       href: NV.BASE + 'admin/',
       className: "footer-admin"
     }, /*#__PURE__*/React.createElement(Icon, {

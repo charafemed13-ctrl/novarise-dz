@@ -189,9 +189,9 @@
         {/* ============ STICKY HEADER ============ */}
         <header className={`nv-header ${scrolled ? 'is-scrolled' : ''}`}>
           <div className="container flex items-center justify-between gap-4 h-full">
-            <a href="#home" className="brand gap-2.5 shrink-0" aria-label="NOVARISE-DZ home">
+            <a href="#home" className="brand gap-2.5 shrink-0" aria-label="NOVARISE DZ home">
               <BrandMark />
-              <span className="brand-text">NOVARISE-DZ<span className="brand-dot">.</span></span>
+              <span className="brand-text">NOVARISE DZ</span>
             </a>
 
             <nav className="desktop-nav" aria-label="Primary">
@@ -258,8 +258,6 @@
                   <strong>{t.hero.trustRating}</strong>
                   <span className="trust-sep">|</span>
                   <span>{t.hero.trustStartups}</span>
-                  <span className="trust-sep">|</span>
-                  <span className="status-inline"><span className="status-dot" />{t.hero.trustAvailable}</span>
                 </div>
               </motion.div>
             </div>
@@ -291,23 +289,23 @@
           </section>
 
           {/* ============ SERVICES (DYNAMIC) ============ */}
-          <section id="services" className="section">
+          <section id="services" className="section pb-24 sm:pb-28">
             <div className="container">
               <Reveal className="section-head">
                 <span className="eyebrow"><span className="eyebrow-line" />{t.services.eyebrow}</span>
                 <h2 className="section-title"><GradientHeading before={t.services.title} accent={t.services.accent} /></h2>
                 <p className="section-desc">{t.services.desc}</p>
               </Reveal>
-              <div className="services-grid services-grid--six">
+              <div className="services-grid services-grid--six gap-4">
                 {services.map((s, i) => (
                   <Reveal key={s.id} delay={i * 0.07} className="h-full">
-                    <article className="service-card h-full">
+                    <article className="service-card h-full bg-[#0B0E1A]/85 backdrop-blur-md">
                       <span className="service-num">0{i + 1}</span>
                       <div className={`service-icon service-icon--${['purple', 'cyan', 'amber', 'green', 'purple', 'cyan'][i % 6]}`}>
                         <Icon name={s.icon || 'Code2'} size={26} />
                       </div>
                       <h3>{L(s.title)}</h3>
-                      <p>{L(s.description)}</p>
+                      <p className="line-clamp-2">{L(s.description)}</p>
                       {(s.tags || []).length > 0 && (
                         <div className="tag-row">{s.tags.map((tag, j) => <span key={j}>{tag}</span>)}</div>
                       )}
@@ -343,6 +341,23 @@
                         </article>
                       </Reveal>
                     ))}
+                    <div className="b2b-aside">
+                      <div className="b2b-preview" aria-hidden="true">
+                        <div className="b2b-preview-head">
+                          <span className="b2b-preview-title">{t.services.b2bPreview}</span>
+                          <span className="b2b-preview-live"><span className="status-dot" />LIVE</span>
+                        </div>
+                        <div className="b2b-kpis">
+                          <div className="b2b-kpi-row"><span className="b2b-kpi-bar b2b-kpi-bar--purple" style={{ width: '82%' }} /><strong>+38%</strong></div>
+                          <div className="b2b-kpi-row"><span className="b2b-kpi-bar b2b-kpi-bar--cyan" style={{ width: '94%' }} /><strong>99.4%</strong></div>
+                          <div className="b2b-kpi-row"><span className="b2b-kpi-bar b2b-kpi-bar--amber" style={{ width: '68%' }} /><strong>4.2x</strong></div>
+                        </div>
+                      </div>
+                      <div className="b2b-actions">
+                        <a href="#contact" className="btn btn--glow btn--sm">{t.services.b2bDemo} <Icon name="ArrowUpRight" size={15} className="flip-rtl" /></a>
+                        <a href="#contact" className="learn-link">{t.services.learn} <Icon name="ArrowRight" size={16} className="flip-rtl" /></a>
+                      </div>
+                    </div>
                   </div>
                 </div>
               )}
@@ -358,7 +373,7 @@
           </section>
 
           {/* ============ PORTFOLIO (DYNAMIC + FILTER) ============ */}
-          <section id="work" className="section">
+          <section id="work" className="section pb-24 sm:pb-28">
             <div className="container">
               <Reveal className="section-head section-head--split">
                 <div>
@@ -446,7 +461,7 @@
           </section>
 
           {/* ============ REVIEWS (DYNAMIC) ============ */}
-          <section id="reviews" className="section">
+          <section id="reviews" className="section pb-24 sm:pb-28">
             <div className="container">
               <Reveal className="section-head section-head--split">
                 <div>
@@ -564,7 +579,7 @@
           </section>
 
           {/* ============ CONTACT & ESTIMATOR ============ */}
-          <section id="contact" className="section section--contact">
+          <section id="contact" className="section section--contact pb-24 sm:pb-28">
             <div className="container">
               <Reveal className="contact-card">
                 <div className="contact-info">
@@ -660,7 +675,7 @@
         <footer className="site-footer">
           <div className="container footer-top">
             <div className="footer-brand">
-              <a href="#home" className="brand gap-2.5"><BrandMark /><span className="brand-text">NOVARISE-DZ<span className="brand-dot">.</span></span></a>
+              <a href="#home" className="brand gap-2.5"><BrandMark /><span className="brand-text">NOVARISE DZ</span></a>
               <p>{t.footer.tagline}</p>
               <div className="footer-tech">
                 <span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind</span><span>Framer Motion</span>
@@ -689,7 +704,6 @@
           </div>
           <div className="container footer-bottom">
             <p>{t.footer.made} {t.footer.copyright}</p>
-            <p className="footer-status"><span className="status-dot" />{t.footer.status}</p>
             <a href={NV.BASE + 'admin/'} className="footer-admin"><Icon name="Lock" size={13} /> {t.nav.admin}</a>
           </div>
         </footer>
