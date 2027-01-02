@@ -17,7 +17,7 @@
     }
     return 'h:' + h1.toString(36) + '-' + h2.toString(36);
   }
-  const DEFAULT_PASSWORD_HASH = 'h:gmetd0-4enxve';
+  const DEFAULT_PASSWORD_HASH = 'h:18s8jiq-1khw6gs';
   const DEFAULT_PASSWORD = DEFAULT_PASSWORD_HASH;
   const BASE = window.NOVARISE_BASE || '';
 
@@ -215,7 +215,7 @@
         desc: 'Parlez-nous de votre projet ? nous r?pondons en 30 minutes maximum (une demi-heure) avec un plan clair et un devis transparent.',
         name: 'Votre Nom',
         namePh: 'Alex Morgan',
-        email: 'email: 'Adresse E-mail',
+        email: 'Adresse E-mail',
         emailPh: 'alex@entreprise.com',
         service: 'Service souhait?',
         servicePh: 'Choisir un service',
@@ -784,9 +784,12 @@
     const base = seed();
     const d = data || {};
     const rawPass = d.adminPassword;
-    const adminPassword = (typeof rawPass === 'string' && rawPass.indexOf('h:') === 0)
-      ? rawPass
-      : (typeof rawPass === 'string' && rawPass.length > 0 ? passHash(rawPass) : DEFAULT_PASSWORD_HASH);
+    // Upgrade cached default-password hashes so the current default password applies.
+    const adminPassword = rawPass === 'h:gmetd0-4enxve'
+      ? DEFAULT_PASSWORD_HASH
+      : (typeof rawPass === 'string' && rawPass.indexOf('h:') === 0)
+        ? rawPass
+        : (typeof rawPass === 'string' && rawPass.length > 0 ? passHash(rawPass) : DEFAULT_PASSWORD_HASH);
     const next = {
       ...base,
       ...d,
@@ -873,6 +876,6 @@
 
   window.NV = {
     I18N, ADMIN_I18N, seed, load, save, tr, clone, emptyTr, normalizeData, normalizeService,
-    asset, BASE, DEFAULT_PASSWORD, DEFAULT_PASSWORD_HASH, passHash, STORAGE_KEY, defaultAudio, defaultContact, defaultPricingNote, defaultServiceOptions, defaultCountries, defaultServiceOptions, defaultCountries
+    asset, BASE, DEFAULT_PASSWORD, DEFAULT_PASSWORD_HASH, passHash, STORAGE_KEY, defaultAudio, defaultContact, defaultPricingNote, defaultServiceOptions, defaultCountries
   };
 })();
