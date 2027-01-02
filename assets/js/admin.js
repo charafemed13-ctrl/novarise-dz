@@ -1233,7 +1233,7 @@
     }, data.leads.slice(0, 5).map(l => /*#__PURE__*/React.createElement("div", {
       className: "admin-row",
       key: l.id
-    }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, l.name), /*#__PURE__*/React.createElement("small", null, l.email, " \xB7 ", l.budget), /*#__PURE__*/React.createElement("p", null, l.details)), /*#__PURE__*/React.createElement("button", {
+    }, /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("strong", null, l.name), /*#__PURE__*/React.createElement("small", null, l.email, " ? ", l.budget || '?', l.serviceLabel || l.service ? ` ? ${l.serviceLabel || l.service}` : '', l.countryLabel || l.country ? ` ? ${l.countryLabel || l.country}` : ''), /*#__PURE__*/React.createElement("p", null, l.details)), /*#__PURE__*/React.createElement("button", {
       type: "button",
       className: "icon-danger",
       "aria-label": t.delete,

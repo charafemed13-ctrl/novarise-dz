@@ -581,7 +581,11 @@
                   <div className="admin-list">
                     {data.leads.slice(0, 5).map(l => (
                       <div className="admin-row" key={l.id}>
-                        <div><strong>{l.name}</strong><small>{l.email} · {l.budget}</small><p>{l.details}</p></div>
+                        <div>
+                          <strong>{l.name}</strong>
+                          <small>{l.email} ? {l.budget || '?'}{(l.serviceLabel || l.service) ? ` ? ${l.serviceLabel || l.service}` : ''}{(l.countryLabel || l.country) ? ` ? ${l.countryLabel || l.country}` : ''}</small>
+                          <p>{l.details}</p>
+                        </div>
                         <button type="button" className="icon-danger" aria-label={t.delete} onClick={() => removeLead(l.id)}><Icon name="Trash2" size={16} /></button>
                       </div>
                     ))}

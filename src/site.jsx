@@ -16,7 +16,7 @@
     const [perView, setPerView] = useState(3);
     const [scrolled, setScrolled] = useState(false);
     const [progress, setProgress] = useState(0);
-    const [form, setForm] = useState({ name: '', email: '', budget: '', details: '' });
+    const [form, setForm] = useState({ name: '', email: '', service: '', country: 'DZ', budget: '', details: '' });
     const [errors, setErrors] = useState({});
     const [sending, setSending] = useState(false);
     const [sent, setSent] = useState(false);
@@ -67,7 +67,7 @@
       return filter === 'all' ? list : list.filter(p => p.category === filter);
     }, [data.projects, filter]);
     const reviews = useMemo(() => (data.testimonials || []).filter(r => (r.status || 'approved') === 'approved').sort((a,b)=> Number(!!b.featured) - Number(!!a.featured)), [data.testimonials]);
-    const contact = (data.settings && data.settings.contact) || { email: 'hello@novarise.studio', phone: '', location: {}, responseTime: {}, socials: {} };
+    const contact = (data.settings && data.settings.contact) || { email: 'charafemed13@gmail.com', phone: '+213 6 65 63 82 90', whatsapp: 'https://wa.me/213665638290', location: {en:'Based in Algeria',fr:'Bas? en Alg?rie',ar:'????? ?? ???????'}, responseTime: {en:'We reply within 30 minutes max.',fr:'R?ponse en 30 minutes maximum (une demi-heure).',ar:'??? ???? 30 ????? ??? ????.'}, socials: {} };
     const audioCfg = (data.settings && data.settings.audio) || { url: 'assets/audio/track.mp3', enabled: true };
     const pricingNote = (data.settings && data.settings.pricingNote) || NV.defaultPricingNote();
     const audioSrc = useMemo(() => {
@@ -125,11 +125,15 @@
       if (Object.keys(err).length) return;
       setSending(true);
       setTimeout(() => {
-        const lead = { ...form, id: 'lead-' + Date.now(), createdAt: new Date().toISOString() };
+        const serviceOptions = NV.defaultServiceOptions();
+        const countryOptions = NV.defaultCountries();
+        const serviceLabel = (serviceOptions.find(o => o.value === form.service)?.label || {})[lang] || form.service;
+        const countryLabel = (countryOptions.find(o => o.value === form.country)?.label || {})[lang] || form.country;
+        const lead = { ...form, serviceLabel, countryLabel, id: 'lead-' + Date.now(), createdAt: new Date().toISOString() };
         setData({ ...data, leads: [lead, ...(data.leads || [])] });
         setSending(false);
         setSent(true);
-        setForm({ name: '', email: '', budget: '', details: '' });
+        setForm({ name: '', email: '', service: '', country: 'DZ', budget: '', details: '' });
       }, 550);
     };
 
@@ -141,10 +145,13 @@
       return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = ''; };
     }, [lightbox]);
 
-    const bookCall = () => {
-      const subject = encodeURIComponent('NOVARISE-DZ - 15-Min Free Consultation');
-      window.location.href = 'mailto:' + (contact.email || 'hello@novarise.studio') + '?subject=' + subject;
-    };
+        const serviceOptions = NV.defaultServiceOptions();
+    const countryOptions = NV.defaultCountries();
+    const waNumber = String((contact.whatsapp || contact.phone || '')).replace(/[^0-9]/g, '');
+    const waMsg = encodeURIComponent(`Hi NOVARISE-DZ, my name is ${form.name || '?'}. Service: ${(serviceOptions.find(o=>o.value===form.service)?.label||{})[lang] || form.service || '?'}. Country: ${(countryOptions.find(o=>o.value===form.country)?.label||{})[lang] || form.country || '?'}. I would like to book a free 15-minute consultation.`);
+    const waHref = waNumber ? `https://wa.me/${waNumber}?text=${waMsg}` : (contact.whatsapp || '#');
+    const callHref = `tel:${String(contact.phone || '').replace(/[^+0-9]/g, '')}`;
+    const bookCall = () => { window.location.href = waHref; };
 
     const submitReview = e => {
       if (e) e.preventDefault();
@@ -588,20 +595,30 @@
                   <p className="section-desc">{t.contact.desc}</p>
 
                   <div className="contact-details">
-                    <a href={`mailto:${contact.email || 'hello@novarise.studio'}`} className="contact-detail">
+                    <a href={`mailto:${contact.email || 'charafemed13@gmail.com'}`} className="contact-detail">
                       <span className="contact-detail-icon"><Icon name="Mail" size={18} /></span>
-                      <div><small>{t.contact.emailUs}</small><strong dir="ltr">{contact.email || 'hello@novarise.studio'}</strong></div>
+                      <div><small>{t.contact.emailUs}</small><strong dir="ltr">{contact.email || 'charafemed13@gmail.com'}</strong></div>
                     </a>
                     {contact.phone && (
-                      <a href={contact.whatsapp || `tel:${String(contact.phone).replace(/\s+/g, '')}`} target="_blank" rel="noopener noreferrer" className="contact-detail">
+                      <div className="contact-detail contact-detail--actions">
                         <span className="contact-detail-icon contact-detail-icon--cyan"><Icon name="Phone" size={18} /></span>
-                        <div><small>{t.contact.phoneLabel}</small><strong dir="ltr">{contact.phone}</strong></div>
-                      </a>
+                        <div className="contact-detail-body">
+                          <small>{t.contact.phoneLabel}</small>
+                          <strong dir="ltr">{contact.phone}</strong>
+                          <div className="contact-choice">
+                            <a href={waHref} target="_blank" rel="noopener noreferrer" className="btn btn--sm btn--primary contact-choice-btn"><Icon name="MessageCircle" size={15} />{t.contact.whatsappBtn || 'WhatsApp'}</a>
+                            <a href={callHref} className="btn btn--sm btn--glass contact-choice-btn"><Icon name="Phone" size={15} />{t.contact.callBtn || 'Call'}</a>
+                          </div>
+                        </div>
+                      </div>
                     )}
-                    <button type="button" className="contact-detail w-full text-start" onClick={bookCall}>
+                    <div className="contact-detail">
                       <span className="contact-detail-icon contact-detail-icon--cyan"><Icon name="CalendarClock" size={18} /></span>
-                      <div><small>{t.contact.book}</small><strong>{t.contact.fifteenMin || '15 min'}</strong></div>
-                    </button>
+                      <div className="contact-detail-body">
+                        <small>{t.contact.book}</small>
+                        <strong>{t.contact.fifteenMin || '15 min'}</strong>
+                      </div>
+                    </div>
                     {L(contact.location) && (
                       <div className="contact-detail">
                         <span className="contact-detail-icon contact-detail-icon--purple"><Icon name="MapPin" size={18} /></span>
@@ -630,6 +647,22 @@
                       {errors.email && <span className="field-error">{errors.email}</span>}
                     </div>
                   </div>
+                  <div className="form-row">
+                    <div className="field">
+                      <label htmlFor="nv-service">{t.contact.service || 'Service Needed'}</label>
+                      <select id="nv-service" value={form.service} onChange={e => setForm({ ...form, service: e.target.value })}>
+                        <option value="">{t.contact.servicePh || 'Select a service'}</option>
+                        {serviceOptions.map(o => <option key={o.value} value={o.value}>{(o.label||{})[lang] || o.value}</option>)}
+                      </select>
+                    </div>
+                    <div className="field">
+                      <label htmlFor="nv-country">{t.contact.country || 'Country'}</label>
+                      <select id="nv-country" value={form.country} onChange={e => setForm({ ...form, country: e.target.value })}>
+                        <option value="">{t.contact.countryPh || 'Select your country'}</option>
+                        {countryOptions.map(o => <option key={o.value} value={o.value}>{(o.label||{})[lang] || o.value}</option>)}
+                      </select>
+                    </div>
+                  </div>
                   <div className={`field ${errors.budget ? 'has-error' : ''}`}>
                     <label htmlFor="nv-budget">{t.contact.budget}</label>
                     <select id="nv-budget" value={form.budget} onChange={e => setForm({ ...form, budget: e.target.value })}>
@@ -653,10 +686,16 @@
                     <span>{sending ? t.contact.sending : t.contact.submit}</span>
                     <Icon name="ArrowRight" size={18} className="flip-rtl" />
                   </button>
-                  <button type="button" className="btn btn--glass btn--full" onClick={bookCall}>
-                    <Icon name="CalendarClock" size={17} />
-                    <span>{t.contact.book}</span>
-                  </button>
+                  <div className="contact-cta-row">
+                    <a href={waHref} target="_blank" rel="noopener noreferrer" className="btn btn--primary btn--full">
+                      <Icon name="MessageCircle" size={17} />
+                      <span>{t.contact.whatsappBtn || 'WhatsApp'}</span>
+                    </a>
+                    <a href={callHref} className="btn btn--glass btn--full">
+                      <Icon name="Phone" size={17} />
+                      <span>{t.contact.callBtn || 'Call'}</span>
+                    </a>
+                  </div>
                   <AnimatePresence>
                     {sent && (
                       <motion.div className="form-success" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} role="status">
@@ -691,7 +730,7 @@
             </div>
             <div className="footer-col">
               <h4>{t.footer.connect}</h4>
-              <a href={`mailto:${contact.email || 'hello@novarise.studio'}`} dir="ltr">{contact.email || 'hello@novarise.studio'}</a>
+              <a href={`mailto:${contact.email || 'charafemed13@gmail.com'}`} dir="ltr">{contact.email || 'charafemed13@gmail.com'}</a>
               {contact.phone && <a href={contact.whatsapp || `tel:${String(contact.phone).replace(/\s+/g, '')}`} dir="ltr">{contact.phone}</a>}
               <div className="socials">
                 {contact.socials?.github && <a href={contact.socials.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><Icon name="Github" size={17} /></a>}

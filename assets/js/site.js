@@ -37,6 +37,8 @@
     const [form, setForm] = useState({
       name: '',
       email: '',
+      service: '',
+      country: 'DZ',
       budget: '',
       details: ''
     });
@@ -112,10 +114,19 @@
     }, [data.projects, filter]);
     const reviews = useMemo(() => (data.testimonials || []).filter(r => (r.status || 'approved') === 'approved').sort((a, b) => Number(!!b.featured) - Number(!!a.featured)), [data.testimonials]);
     const contact = data.settings && data.settings.contact || {
-      email: 'hello@novarise.studio',
-      phone: '',
-      location: {},
-      responseTime: {},
+      email: 'charafemed13@gmail.com',
+      phone: '+213 6 65 63 82 90',
+      whatsapp: 'https://wa.me/213665638290',
+      location: {
+        en: 'Based in Algeria',
+        fr: 'Bas? en Alg?rie',
+        ar: '????? ?? ???????'
+      },
+      responseTime: {
+        en: 'We reply within 30 minutes max.',
+        fr: 'R?ponse en 30 minutes maximum (une demi-heure).',
+        ar: '??? ???? 30 ????? ??? ????.'
+      },
       socials: {}
     };
     const audioCfg = data.settings && data.settings.audio || {
@@ -184,8 +195,14 @@
       if (Object.keys(err).length) return;
       setSending(true);
       setTimeout(() => {
+        const serviceOptions = NV.defaultServiceOptions();
+        const countryOptions = NV.defaultCountries();
+        const serviceLabel = (serviceOptions.find(o => o.value === form.service)?.label || {})[lang] || form.service;
+        const countryLabel = (countryOptions.find(o => o.value === form.country)?.label || {})[lang] || form.country;
         const lead = {
           ...form,
+          serviceLabel,
+          countryLabel,
           id: 'lead-' + Date.now(),
           createdAt: new Date().toISOString()
         };
@@ -198,6 +215,8 @@
         setForm({
           name: '',
           email: '',
+          service: '',
+          country: 'DZ',
           budget: '',
           details: ''
         });
@@ -215,9 +234,14 @@
         document.body.style.overflow = '';
       };
     }, [lightbox]);
+    const serviceOptions = NV.defaultServiceOptions();
+    const countryOptions = NV.defaultCountries();
+    const waNumber = String(contact.whatsapp || contact.phone || '').replace(/[^0-9]/g, '');
+    const waMsg = encodeURIComponent(`Hi NOVARISE-DZ, my name is ${form.name || '?'}. Service: ${(serviceOptions.find(o => o.value === form.service)?.label || {})[lang] || form.service || '?'}. Country: ${(countryOptions.find(o => o.value === form.country)?.label || {})[lang] || form.country || '?'}. I would like to book a free 15-minute consultation.`);
+    const waHref = waNumber ? `https://wa.me/${waNumber}?text=${waMsg}` : contact.whatsapp || '#';
+    const callHref = `tel:${String(contact.phone || '').replace(/[^+0-9]/g, '')}`;
     const bookCall = () => {
-      const subject = encodeURIComponent('NOVARISE-DZ - 15-Min Free Consultation');
-      window.location.href = 'mailto:' + (contact.email || 'hello@novarise.studio') + '?subject=' + subject;
+      window.location.href = waHref;
     };
     const submitReview = e => {
       if (e) e.preventDefault();
@@ -986,7 +1010,7 @@
     }, t.contact.desc), /*#__PURE__*/React.createElement("div", {
       className: "contact-details"
     }, /*#__PURE__*/React.createElement("a", {
-      href: `mailto:${contact.email || 'hello@novarise.studio'}`,
+      href: `mailto:${contact.email || 'charafemed13@gmail.com'}`,
       className: "contact-detail"
     }, /*#__PURE__*/React.createElement("span", {
       className: "contact-detail-icon"
@@ -995,28 +1019,43 @@
       size: 18
     })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("small", null, t.contact.emailUs), /*#__PURE__*/React.createElement("strong", {
       dir: "ltr"
-    }, contact.email || 'hello@novarise.studio'))), contact.phone && /*#__PURE__*/React.createElement("a", {
-      href: contact.whatsapp || `tel:${String(contact.phone).replace(/\s+/g, '')}`,
-      target: "_blank",
-      rel: "noopener noreferrer",
-      className: "contact-detail"
+    }, contact.email || 'charafemed13@gmail.com'))), contact.phone && /*#__PURE__*/React.createElement("div", {
+      className: "contact-detail contact-detail--actions"
     }, /*#__PURE__*/React.createElement("span", {
       className: "contact-detail-icon contact-detail-icon--cyan"
     }, /*#__PURE__*/React.createElement(Icon, {
       name: "Phone",
       size: 18
-    })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("small", null, t.contact.phoneLabel), /*#__PURE__*/React.createElement("strong", {
+    })), /*#__PURE__*/React.createElement("div", {
+      className: "contact-detail-body"
+    }, /*#__PURE__*/React.createElement("small", null, t.contact.phoneLabel), /*#__PURE__*/React.createElement("strong", {
       dir: "ltr"
-    }, contact.phone))), /*#__PURE__*/React.createElement("button", {
-      type: "button",
-      className: "contact-detail w-full text-start",
-      onClick: bookCall
+    }, contact.phone), /*#__PURE__*/React.createElement("div", {
+      className: "contact-choice"
+    }, /*#__PURE__*/React.createElement("a", {
+      href: waHref,
+      target: "_blank",
+      rel: "noopener noreferrer",
+      className: "btn btn--sm btn--primary contact-choice-btn"
+    }, /*#__PURE__*/React.createElement(Icon, {
+      name: "MessageCircle",
+      size: 15
+    }), t.contact.whatsappBtn || 'WhatsApp'), /*#__PURE__*/React.createElement("a", {
+      href: callHref,
+      className: "btn btn--sm btn--glass contact-choice-btn"
+    }, /*#__PURE__*/React.createElement(Icon, {
+      name: "Phone",
+      size: 15
+    }), t.contact.callBtn || 'Call')))), /*#__PURE__*/React.createElement("div", {
+      className: "contact-detail"
     }, /*#__PURE__*/React.createElement("span", {
       className: "contact-detail-icon contact-detail-icon--cyan"
     }, /*#__PURE__*/React.createElement(Icon, {
       name: "CalendarClock",
       size: 18
-    })), /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("small", null, t.contact.book), /*#__PURE__*/React.createElement("strong", null, t.contact.fifteenMin || '15 min'))), L(contact.location) && /*#__PURE__*/React.createElement("div", {
+    })), /*#__PURE__*/React.createElement("div", {
+      className: "contact-detail-body"
+    }, /*#__PURE__*/React.createElement("small", null, t.contact.book), /*#__PURE__*/React.createElement("strong", null, t.contact.fifteenMin || '15 min'))), L(contact.location) && /*#__PURE__*/React.createElement("div", {
       className: "contact-detail"
     }, /*#__PURE__*/React.createElement("span", {
       className: "contact-detail-icon contact-detail-icon--purple"
@@ -1066,6 +1105,40 @@
     }), errors.email && /*#__PURE__*/React.createElement("span", {
       className: "field-error"
     }, errors.email))), /*#__PURE__*/React.createElement("div", {
+      className: "form-row"
+    }, /*#__PURE__*/React.createElement("div", {
+      className: "field"
+    }, /*#__PURE__*/React.createElement("label", {
+      htmlFor: "nv-service"
+    }, t.contact.service || 'Service Needed'), /*#__PURE__*/React.createElement("select", {
+      id: "nv-service",
+      value: form.service,
+      onChange: e => setForm({
+        ...form,
+        service: e.target.value
+      })
+    }, /*#__PURE__*/React.createElement("option", {
+      value: ""
+    }, t.contact.servicePh || 'Select a service'), serviceOptions.map(o => /*#__PURE__*/React.createElement("option", {
+      key: o.value,
+      value: o.value
+    }, (o.label || {})[lang] || o.value)))), /*#__PURE__*/React.createElement("div", {
+      className: "field"
+    }, /*#__PURE__*/React.createElement("label", {
+      htmlFor: "nv-country"
+    }, t.contact.country || 'Country'), /*#__PURE__*/React.createElement("select", {
+      id: "nv-country",
+      value: form.country,
+      onChange: e => setForm({
+        ...form,
+        country: e.target.value
+      })
+    }, /*#__PURE__*/React.createElement("option", {
+      value: ""
+    }, t.contact.countryPh || 'Select your country'), countryOptions.map(o => /*#__PURE__*/React.createElement("option", {
+      key: o.value,
+      value: o.value
+    }, (o.label || {})[lang] || o.value))))), /*#__PURE__*/React.createElement("div", {
       className: `field ${errors.budget ? 'has-error' : ''}`
     }, /*#__PURE__*/React.createElement("label", {
       htmlFor: "nv-budget"
@@ -1118,14 +1191,23 @@
       name: "ArrowRight",
       size: 18,
       className: "flip-rtl"
-    })), /*#__PURE__*/React.createElement("button", {
-      type: "button",
-      className: "btn btn--glass btn--full",
-      onClick: bookCall
+    })), /*#__PURE__*/React.createElement("div", {
+      className: "contact-cta-row"
+    }, /*#__PURE__*/React.createElement("a", {
+      href: waHref,
+      target: "_blank",
+      rel: "noopener noreferrer",
+      className: "btn btn--primary btn--full"
     }, /*#__PURE__*/React.createElement(Icon, {
-      name: "CalendarClock",
+      name: "MessageCircle",
       size: 17
-    }), /*#__PURE__*/React.createElement("span", null, t.contact.book)), /*#__PURE__*/React.createElement(AnimatePresence, null, sent && /*#__PURE__*/React.createElement(motion.div, {
+    }), /*#__PURE__*/React.createElement("span", null, t.contact.whatsappBtn || 'WhatsApp')), /*#__PURE__*/React.createElement("a", {
+      href: callHref,
+      className: "btn btn--glass btn--full"
+    }, /*#__PURE__*/React.createElement(Icon, {
+      name: "Phone",
+      size: 17
+    }), /*#__PURE__*/React.createElement("span", null, t.contact.callBtn || 'Call'))), /*#__PURE__*/React.createElement(AnimatePresence, null, sent && /*#__PURE__*/React.createElement(motion.div, {
       className: "form-success",
       initial: {
         opacity: 0,
@@ -1170,9 +1252,9 @@
     }, L(s.title)))), /*#__PURE__*/React.createElement("div", {
       className: "footer-col"
     }, /*#__PURE__*/React.createElement("h4", null, t.footer.connect), /*#__PURE__*/React.createElement("a", {
-      href: `mailto:${contact.email || 'hello@novarise.studio'}`,
+      href: `mailto:${contact.email || 'charafemed13@gmail.com'}`,
       dir: "ltr"
-    }, contact.email || 'hello@novarise.studio'), contact.phone && /*#__PURE__*/React.createElement("a", {
+    }, contact.email || 'charafemed13@gmail.com'), contact.phone && /*#__PURE__*/React.createElement("a", {
       href: contact.whatsapp || `tel:${String(contact.phone).replace(/\s+/g, '')}`,
       dir: "ltr"
     }, contact.phone), /*#__PURE__*/React.createElement("div", {

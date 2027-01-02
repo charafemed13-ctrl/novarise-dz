@@ -744,3 +744,16 @@ html.is-arabic .audio-label { font-family: Cairo, sans-serif; letter-spacing: 0;
 .admin-row-num { font-family: var(--font-mono); font-size: 11px; color: var(--muted); min-width: 28px; }
 .is-disabled-row { opacity: .62; }
 .is-disabled-row .admin-row-main strong { text-decoration: line-through; text-decoration-color: rgba(255,255,255,.25); }
+
+/* Contact form additions */
+.contact-detail--actions { align-items: flex-start; }
+.contact-detail-body { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.contact-choice { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.contact-choice-btn { padding: 8px 12px; font-size: 12px; line-height: 1; min-height: 36px; }
+.contact-cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 520px) { .contact-cta-row { grid-template-columns: 1fr; } }
+.field select, .field input, .field textarea {
+  font-size: 0.875rem;
+}
+.field select option { background: #0B0E1A; color: #F8FAFC; }
+.section--contact { padding-bottom: 7rem; }
